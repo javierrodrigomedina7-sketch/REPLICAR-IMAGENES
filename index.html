@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #contenedor{
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    <label for="num_marcianitos">Número de Marcianitos</label>
+    <input type="number" id="num_marcianitos">
+    <button onclick="generaMarcianitos()">Generar Marcianitos</button>
+    <div id="contenedor">
+
+    </div>
+
+    <script>
+        function generaMarcianitos(){
+            //leo el numero que ha introducido el usuario en num_marcianitos
+            let numMarcianitos = document.getElementById("num_marcianitos").value;
+            //borro el contenido de "contenedor"
+            document.getElementById("contenedor").innerHTML="";
+            //creo tantas imágenes como el numero de marcianitos
+            for ( let i=1;i<=numMarcianitos;i++ ){
+            let imgMarcianito = document.createElement("img");
+            imgMarcianito.src = "marciano.jpg";
+            document.getElementById("contenedor").appendChild(imgMarcianito);
+            }
+            
+        }
+    </script>
+</body>
+</html>
